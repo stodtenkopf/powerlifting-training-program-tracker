@@ -102,41 +102,143 @@ function renderWorkout() {
 }
 
 function saveData(k, v) { localStorage.setItem(k, v); }
+
 function updateWeights() {
   saveData('squatPR', document.getElementById('squatPR').value);
   saveData('benchPR', document.getElementById('benchPR').value);
   saveData('deadliftPR', document.getElementById('deadliftPR').value);
   renderWorkout();
 }
+
 function loadSavedPRs() {
   if (localStorage.getItem('squatPR')) document.getElementById('squatPR').value = localStorage.getItem('squatPR');
   if (localStorage.getItem('benchPR')) document.getElementById('benchPR').value = localStorage.getItem('benchPR');
   if (localStorage.getItem('deadliftPR')) document.getElementById('deadliftPR').value = localStorage.getItem('deadliftPR');
 }
 
-// Backup Export & Import Logic
+// Structured JSON Backup Export
 function exportBackup() {
-  const data = {};
+  const rawData = {};
+  const workoutLog = [];
+
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
-    data[key] = localStorage.getItem(key);
+    const value = localStorage.getItem(key);
+    rawData[key] = value;
+
+    const match = key.match(/^w(\d+)_d(\d+)_e(\d+)_s(\d+)_(check|wt|reps|rpe)$/);
+    if (match) {
+      const [_, week, day, exIdx, setIdx, field] = match;
+      const exData = getWorkoutData(week, day)[exIdx];
+
+      if (exData) {
+        let entry = workoutLog.find(
+          item => item.week == week && item.day == day && item.exercise == exData.n && item.set == parseInt(setIdx) + 1
+        );
+
+        if (!entry) {
+          entry = {
+            week: parseInt(week),
+            day: parseInt(day),
+            exercise: exData.n,
+            set: parseInt(setIdx) + 1,
+            completed: false,
+            actualWeight: "",
+            reps: "",
+            rpe: ""
+          };
+          workoutLog.push(entry);
+        }
+
+        if (field === 'check') entry.completed = value === 'true';
+        if (field === 'wt') entry.actualWeight = value;
+        if (field === 'reps') entry.reps = value;
+        if (field === 'rpe') entry.rpe = value;
+      }
+    }
   }
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+
+  const exportPayload = {
+    exportDate: new Date().toISOString(),
+    userPRs: {
+      squat: localStorage.getItem('squatPR') || '195',
+      bench: localStorage.getItem('benchPR') || '105',
+      deadlift: localStorage.getItem('deadliftPR') || '225'
+    },
+    readableLog: workoutLog.sort((a, b) => a.week - b.week || a.day - b.day || a.set - b.set),
+    rawState: rawData
+  };
+
+  const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `powerlifting_workout_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `powerlifting_backup_${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
+// Structured CSV Export (for Excel / Google Sheets)
+function exportCSV() {
+  const rows = [
+    ["Week", "Day", "Exercise", "Set", "Target Weight", "Actual Weight", "Reps", "RPE", "Completed", "Notes"]
+  ];
+
+  for (let w = 1; w <= 8; w++) {
+    for (let d = 1; d <= 4; d++) {
+      const exercises = getWorkoutData(w, d);
+      exercises.forEach((ex, exIdx) => {
+        const tm = getTM(ex.l);
+        const noteKey = `w${w}_d${d}_e${exIdx}_note`;
+        const noteVal = localStorage.getItem(noteKey) || "";
+
+        ex.s.forEach((setStr, sIdx) => {
+          let pctMatches = setStr.match(/@(\d+)%/);
+          let pct = pctMatches ? parseFloat(pctMatches[1]) / 100 : null;
+          let targetWt = (ex.l !== 'none' && pct) ? `${roundWeight(tm * pct)} lbs` : "—";
+
+          const keyPrefix = `w${w}_d${d}_e${exIdx}_s${sIdx}`;
+          const actualWt = localStorage.getItem(keyPrefix + '_wt') || "";
+          const repsVal = localStorage.getItem(keyPrefix + '_reps') || setStr;
+          const rpeVal = localStorage.getItem(keyPrefix + '_rpe') || "";
+          const isDone = localStorage.getItem(keyPrefix + '_check') === 'true' ? "Yes" : "No";
+
+          rows.push([
+            w,
+            d,
+            `"${ex.n.replace(/"/g, '""')}"`,
+            sIdx + 1,
+            `"${targetWt}"`,
+            `"${actualWt}"`,
+            `"${repsVal.replace(/"/g, '""')}"`,
+            `"${rpeVal}"`,
+            `"${isDone}"`,
+            `"${noteVal.replace(/"/g, '""')}"`
+          ]);
+        });
+      });
+    }
+  }
+
+  const csvContent = rows.map(r => r.join(",")).join("\n");
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `powerlifting_workout_log_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Import JSON Backup
 function importBackup(event) {
   const file = event.target.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
     try {
-      const data = JSON.parse(e.target.result);
+      const parsed = JSON.parse(e.target.result);
+      const data = parsed.rawState || parsed;
       Object.keys(data).forEach(key => {
         localStorage.setItem(key, data[key]);
       });
@@ -144,7 +246,7 @@ function importBackup(event) {
       loadSavedPRs();
       renderWorkout();
     } catch (err) {
-      alert('Invalid backup file.');
+      alert('Invalid backup file format.');
     }
   };
   reader.readAsText(file);
