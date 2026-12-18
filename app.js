@@ -18,7 +18,6 @@ function getTM(l) {
   return 0;
 }
 
-// Complete 8-Week Schedule Map directly matching spreadsheet definitions
 const weekSchedules = {
   1: {
     1: [{ n: "Warmup: 50m Sled Walk, Band Passthrus, Birddogs", l: "none", s: ["1"] }, { n: "Squats", l: "squat", s: ["6@75%", "6@75%", "6@75%", "1MR@75%"] }, { n: "Bench Press", l: "bench", s: ["5@65%", "5@65%", "5@65%", "5@65%"] }, { n: "RDL", l: "none", s: ["8", "6", "6", "6"] }, { n: "Leg Extensions", l: "none", s: ["75 reps total"] }],
@@ -113,6 +112,42 @@ function loadSavedPRs() {
   if (localStorage.getItem('squatPR')) document.getElementById('squatPR').value = localStorage.getItem('squatPR');
   if (localStorage.getItem('benchPR')) document.getElementById('benchPR').value = localStorage.getItem('benchPR');
   if (localStorage.getItem('deadliftPR')) document.getElementById('deadliftPR').value = localStorage.getItem('deadliftPR');
+}
+
+// Backup Export & Import Logic
+function exportBackup() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    data[key] = localStorage.getItem(key);
+  }
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `powerlifting_workout_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      Object.keys(data).forEach(key => {
+        localStorage.setItem(key, data[key]);
+      });
+      alert('Backup successfully restored!');
+      loadSavedPRs();
+      renderWorkout();
+    } catch (err) {
+      alert('Invalid backup file.');
+    }
+  };
+  reader.readAsText(file);
 }
 
 loadSavedPRs();
