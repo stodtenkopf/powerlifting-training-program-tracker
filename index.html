@@ -65,15 +65,16 @@
   <div id="tabInfo" style="display: none;">
     <!-- Data Protection / Backup Card -->
     <div class="card">
-      <h3 style="margin-bottom: 12px;">Data Backup & Recovery</h3>
+      <h3 style="margin-bottom: 12px;">Data Backup & Export</h3>
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-        Save a local copy of your logs to prevent data loss if browser storage is cleared.
+        Export your completed workout logs to CSV for Excel/Sheets, or export JSON backups to restore your data anytime.
       </p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
-        <button class="action-btn primary-btn" onclick="exportBackup()">📥 Export Workout Backup</button>
+        <button class="action-btn primary-btn" onclick="exportCSV()">📊 Export Workout Log (CSV)</button>
+        <button class="action-btn secondary-btn" onclick="exportBackup()">📥 Export App Backup (JSON)</button>
         
         <label class="action-btn secondary-btn" style="text-align: center; cursor: pointer;">
-          📤 Import Backup File
+          📤 Import Backup File (JSON)
           <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importBackup(event)">
         </label>
       </div>
