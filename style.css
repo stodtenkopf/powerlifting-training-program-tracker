@@ -2,6 +2,7 @@
   --bg-color: #121214;
   --card-bg: #1e1e24;
   --accent-color: #ff5722;
+  --warmup-accent: #ff9800;
   --text-color: #e0e0e0;
   --text-muted: #a0a0a0;
   --border-color: #33333e;
@@ -115,6 +116,10 @@ select {
   border-left: 4px solid var(--accent-color); 
 }
 
+.warmup-card { 
+  border-left: 4px solid var(--warmup-accent); 
+}
+
 .exercise-title { 
   font-size: 18px; 
   margin-bottom: 8px; 
@@ -152,6 +157,17 @@ select {
   color: #fff; 
   text-align: center; 
   font-size: 14px; 
+}
+
+.unit-select {
+  width: 55px;
+  padding: 5px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: #121214;
+  color: #fff;
+  font-size: 13px;
+  text-align-last: center;
 }
 
 .set-checkbox { 
