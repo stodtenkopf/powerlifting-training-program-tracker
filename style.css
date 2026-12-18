@@ -179,6 +179,26 @@ select {
   min-height: 44px; 
 }
 
+.action-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid var(--border-color);
+  display: block;
+}
+
+.primary-btn {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #2a2a34;
+  color: var(--text-color);
+}
+
 .info-link { 
   display: inline-block; 
   margin-top: 10px; 
