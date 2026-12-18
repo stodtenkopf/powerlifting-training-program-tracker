@@ -345,7 +345,6 @@ function exportCSV() {
         const k = `w${w}_d${d}_warm_${wIdx}`;
 
         const val = localStorage.getItem(k + '_val') || (wEx.defaultVal || wEx.preset || "");
-|---|---|---|---|---|
         const isDone = localStorage.getItem(k + '_check') === 'true' ? "Yes" : "No";
 
         rows.push([
