@@ -188,7 +188,7 @@ function renderWorkout() {
     return;
   }
 
-  // 1. Render Aligned 3-Column Warmups Section Card
+  // 1. Warmups Table
   if (warmups.length > 0) {
     const warmupCard = document.createElement('div');
     warmupCard.className = 'card warmup-card';
@@ -250,7 +250,7 @@ function renderWorkout() {
     container.appendChild(warmupCard);
   }
 
-  // 2. Render Main & Accessory Exercises Table
+  // 2. Main & Accessory Exercises
   mainEx.forEach((ex, exIdx) => {
     const tm = getTM(ex.l);
     const card = document.createElement('div');
