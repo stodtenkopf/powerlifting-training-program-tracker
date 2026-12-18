@@ -15,7 +15,7 @@
   <!-- Navigation Tabs -->
   <div class="nav-tabs">
     <div class="nav-tab active" id="tabWorkoutNav" onclick="showTab('workout')">Workout</div>
-    <div class="nav-tab" id="tabInfoNav" onclick="showTab('info')">Info & Rules</div>
+    <div class="nav-tab" id="tabInfoNav" onclick="showTab('info')">Info & Backup</div>
   </div>
 
   <!-- Workout View -->
@@ -61,8 +61,24 @@
     <div id="workoutContainer"></div>
   </div>
 
-  <!-- Info View -->
+  <!-- Info & Backup View -->
   <div id="tabInfo" style="display: none;">
+    <!-- Data Protection / Backup Card -->
+    <div class="card">
+      <h3 style="margin-bottom: 12px;">Data Backup & Recovery</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+        Save a local copy of your logs to prevent data loss if browser storage is cleared.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button class="action-btn primary-btn" onclick="exportBackup()">📥 Export Workout Backup</button>
+        
+        <label class="action-btn secondary-btn" style="text-align: center; cursor: pointer;">
+          📤 Import Backup File
+          <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importBackup(event)">
+        </label>
+      </div>
+    </div>
+
     <div class="card">
       <h3>Program Guidelines & Links</h3>
       <br>
@@ -75,7 +91,7 @@
         <li>Complete full dynamic warmups before starting lifts.</li>
       </ul>
       <br>
-      <p>Formatted Google Sheet Reference:</p>
+      <p>Formatted Google Sheet Template Reference:</p>
       <a class="info-link" href="https://docs.google.com/spreadsheets/d/1LE1Ph3EpnYFtqvOROHKRdjn_WmXWeZikd6LeyKAJqk0/edit?usp=drive_web" target="_blank">
         Open AT 2027 Winter Program Sheet ↗
       </a>
