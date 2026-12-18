@@ -12,13 +12,11 @@
     <h2>Powerlifting Program</h2>
   </header>
 
-  <!-- Navigation Tabs -->
   <div class="nav-tabs">
     <div class="nav-tab active" id="tabWorkoutNav" onclick="showTab('workout')">Workout</div>
     <div class="nav-tab" id="tabInfoNav" onclick="showTab('info')">Info & Backup</div>
   </div>
 
-  <!-- Workout View -->
   <div id="tabWorkout">
     <div class="card">
       <h3 style="font-size: 15px; margin-bottom: 8px;">1RM Credentials & Settings</h3>
@@ -61,22 +59,15 @@
     <div id="workoutContainer"></div>
   </div>
 
-  <!-- Info & Backup View -->
   <div id="tabInfo" style="display: none;">
     <div class="card">
-      <h3 style="margin-bottom: 12px;">Data Backup & Export</h3>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-        Export your workout log to CSV for Excel/Sheets or backup/restore JSON state anytime.
-      </p>
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <button class="action-btn primary-btn" onclick="exportCSV()">📊 Export Workout Log (CSV)</button>
-        <button class="action-btn secondary-btn" onclick="exportBackup()">📥 Export App Backup (JSON)</button>
-        
-        <label class="action-btn secondary-btn" style="text-align: center; cursor: pointer;">
-          📤 Import Backup File (JSON)
-          <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importBackup(event)">
-        </label>
-      </div>
+      <h3 style="margin-bottom: 12px;">Data Export & Backup</h3>
+      <button class="action-btn primary-btn" onclick="exportCSV()">📊 Export Workout Log (CSV)</button>
+      <button class="action-btn secondary-btn" onclick="exportBackup()">📥 Export App Backup (JSON)</button>
+      <label class="action-btn secondary-btn" style="text-align: center; cursor: pointer;">
+        📤 Import Backup File (JSON)
+        <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importBackup(event)">
+      </label>
     </div>
 
     <div class="card">
@@ -88,10 +79,9 @@
         <li>All bench pressing is <strong>pause bench</strong> (3-second hold for long pause).</li>
         <li>Ensure squat depth is reached (hip crease below top of knee).</li>
         <li><strong>RPE Target:</strong> Rate of Perceived Effort should not exceed 9 anytime except Week 7.</li>
-        <li>Complete full dynamic warmups before starting lifts.</li>
       </ul>
       <br>
-      <p>Original Google Sheet Reference:</p>
+      <p>Original Spreadsheet Reference:</p>
       <a class="info-link" href="https://docs.google.com/spreadsheets/d/1WIb1cKZtNKKGUYFKn-5cet4OUrcxRonkYawrmSrG33A/edit?usp=drive_web" target="_blank">
         Open 8 WEEK POWERLIFTING PROGRAM Sheet ↗
       </a>
