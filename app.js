@@ -201,7 +201,9 @@ function renderWorkout() {
       let middleColHTML = '';
       if (wEx.type === 'dist') {
         const val = localStorage.getItem(k + '_val') || (wEx.defaultVal || '');
-        const unit = localStorage.getItem(k + '_unit') || (wEx.defaultUnit || 'm');
+        const unit = localStorage.getItem(k + '_unit') || (wEx.defaultUnit || "");
+        const isDone = localStorage.getItem(k + '_check') === 'true' ? "Yes" : "No";
+        
         middleColHTML = `
           <div style="display:flex; align-items:center; justify-content:center; gap:4px;">
             <input type="number" class="set-input" value="${val}" placeholder="Dist" onchange="saveData('${k}_val', this.value)">
