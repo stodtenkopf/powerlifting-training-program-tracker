@@ -1,4 +1,3 @@
-JavaScript
 function showTab(t) {
   const w = t === 'workout';
   document.getElementById('tabWorkout').style.display = w ? 'block' : 'none';
@@ -22,18 +21,19 @@ function getTM(l) {
 function getWorkoutData(wk, dy) {
   const w = parseInt(wk), d = parseInt(dy);
 
+  // Week 8: Meet Week (Taper)
   if (w === 8) {
     if (d === 1) return [
-      { n: "Warmup: Bike 3 min & Passthrus", l: "none", s: ["3 min"] },
+      { n: "Warmup: Bike 3 min, Band Passthrus, Birddogs", l: "none", s: ["3 min"] },
       { n: "Squat (Taper)", l: "squat", s: ["2@65%", "2@65%", "2@65%", "2@65%", "2@65%"] },
-      { n: "Bench Press", l: "bench", s: ["1@95%", "1@100%", "1@105%"] },
+      { n: "Bench Press", l: "bench", s: ["1@95%", "1@100%", "1@105%", "1@105% or 110%"] },
       { n: "Deadlift", l: "deadlift", s: ["2@75%", "2@75%", "2@75%", "3@60%", "3@60%"] }
     ];
     if (d === 2) return [
       { n: "Warmup: 500m Row & Lat Pulldown", l: "none", s: ["500m"] },
-      { n: "Squat (Opener)", l: "squat", s: ["1", "1", "1"] },
-      { n: "Bench (Opener)", l: "bench", s: ["1", "1", "1"] },
-      { n: "Deadlift (Opener)", l: "deadlift", s: ["1", "1", "1"] },
+      { n: "Squat (Opener Weight)", l: "squat", s: ["1", "1", "1"] },
+      { n: "Bench Press (Opener Weight)", l: "bench", s: ["1", "1", "1"] },
+      { n: "Deadlift (Opener Weight)", l: "deadlift", s: ["1", "1", "1"] },
       { n: "Incline DB Bench Press", l: "none", s: ["6", "6", "6", "6"] }
     ];
     if (d === 3) return [
@@ -41,31 +41,37 @@ function getWorkoutData(wk, dy) {
       { n: "Squat", l: "squat", s: ["3@50%", "3@50%", "3@50%"] },
       { n: "Bench Press", l: "bench", s: ["3@50%", "3@50%", "3@50%"] }
     ];
-    return [];
+    return []; // Day 4 Rest
   }
 
+  // Week 7: Peak Block
   if (w === 7) {
     if (d === 1) return [
-      { n: "Warmup: Bike 3 min & Passthrus", l: "none", s: ["3 min"] },
+      { n: "Warmup: Bike 3 min, Band Passthrus, Birddogs", l: "none", s: ["3 min"] },
       { n: "Squat (Peak)", l: "squat", s: ["1@95%", "1@100%", "1@105%", "1@110%"] },
       { n: "Deadlift", l: "deadlift", s: ["3@80%", "3@80%", "3@80%"] },
-      { n: "Rope Triceps & GHRs", l: "none", s: ["5x12", "3x10"] }
+      { n: "Rope Triceps", l: "none", s: ["12", "12", "12", "12", "12"] },
+      { n: "Weighted GHRs", l: "none", s: ["10", "10", "10"] }
     ];
     if (d === 2) return [
-      { n: "Warmup: 500m Row", l: "none", s: ["500m"] },
+      { n: "Warmup: 500m Row & Lat Pulldown", l: "none", s: ["500m"] },
       { n: "Bench Press (Peak)", l: "bench", s: ["1@95%", "1@100%", "1@105%", "3@80%", "3@80%"] },
       { n: "Barbell Bent Over Rows", l: "none", s: ["8", "8", "6", "4"] },
-      { n: "Incline DB Bench Press", l: "none", s: ["6", "6", "6", "6"] }
+      { n: "Incline DB Bench Press", l: "none", s: ["6", "6", "6", "6"] },
+      { n: "Ab Wheel 3 Way", l: "none", s: ["5ea", "5ea", "5ea", "5ea"] }
     ];
     if (d === 3) return [
-      { n: "Warmup: 3min Bike & Squat to Stand", l: "none", s: ["3 min"] },
+      { n: "Warmup: Bike 3 min, Squat to Stand, Band Walks", l: "none", s: ["3 min"] },
       { n: "Squat", l: "squat", s: ["1@85%", "3@65%", "3@65%", "3@65%"] },
       { n: "Bench Press", l: "bench", s: ["3@80%", "3@80%", "3@80%", "3@80%", "3@80%"] },
-      { n: "Competition Deadlift", l: "deadlift", s: ["1@95%", "1@100%", "1@105%", "1@110%"] }
+      { n: "Competition Deadlift", l: "deadlift", s: ["1@95%", "1@100%", "1@105%", "1@110%"] },
+      { n: "Dumbbell Skull Crushers", l: "none", s: ["12", "12", "12", "12"] },
+      { n: "RFE Split Squats Finisher", l: "none", s: ["10ea", "10ea"] }
     ];
-    return [];
+    return []; // Day 4 Rest
   }
 
+  // Weeks 1 to 6
   const weekConfigs = {
     1: { sq: 0.75, bench: 0.65, dl: 0.75, sqReps: "6", benchReps: "5", dlReps: "5" },
     2: { sq: 0.80, bench: 0.85, dl: 0.80, sqReps: "6-8", benchReps: "4+", dlReps: "4" },
@@ -83,24 +89,31 @@ function getWorkoutData(wk, dy) {
       { n: "Squats", l: "squat", s: [`${cfg.sqReps}@${Math.round(cfg.sq * 100)}%`, `${cfg.sqReps}@${Math.round(cfg.sq * 100)}%`, `${cfg.sqReps}@${Math.round(cfg.sq * 100)}%`, `1MR@${Math.round(cfg.sq * 100)}%`] },
       { n: "Bench Press", l: "bench", s: [`${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`, `${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`, `${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`, `${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`] },
       { n: "RDL", l: "none", s: ["8", "6", "6", "6"] },
-      { n: "Dumbbell Skull Crushers & Leg Extensions", l: "none", s: ["12", "12", "12", "12"] }
+      { n: "Dumbbell Skull Crushers", l: "none", s: ["12", "12", "12 heavy", "12 heavy"] },
+      { n: "Leg Extension", l: "none", s: ["75 reps total in least time"] }
     ],
     2: [
       { n: "Warmup: 500m Row & Lat Pulldown", l: "none", s: ["500m"] },
       { n: "Bench Press", l: "bench", s: [`${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`, `${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`, `${cfg.benchReps}@${Math.round(cfg.bench * 100)}%`] },
       { n: "Farmer Carry", l: "none", s: ["50m", "50m", "50m", "50m"] },
-      { n: "Barbell Pendlay Rows & Incline DB Bench", l: "none", s: ["10", "8", "8", "6"] }
+      { n: "Barbell Pendlay Rows", l: "none", s: ["10", "8", "8", "6"] },
+      { n: "Incline DB Bench Press", l: "none", s: ["8", "8", "8", "8"] },
+      { n: "3 Way Ab Wheel", l: "none", s: ["5ea", "5ea", "5ea", "5ea"] }
     ],
     3: [
       { n: "Warmup: 3min Bike, Squat to Stand, Band Walks", l: "none", s: ["3 min"] },
       { n: "High Bar Squats", l: "squat", s: [`4@${Math.round(cfg.sq * 90)}%`, `4@${Math.round(cfg.sq * 90)}%`, `4@${Math.round(cfg.sq * 90)}%`, `4@${Math.round(cfg.sq * 90)}%`] },
       { n: "Deadlift", l: "deadlift", s: [`8@${Math.round(cfg.dl * 80)}%`, `5@${Math.round(cfg.dl * 100)}%`, `5@${Math.round(cfg.dl * 100)}%`, `5@${Math.round(cfg.dl * 100)}%`] },
-      { n: "Rope Triceps & Hamstring Curls", l: "none", s: ["12", "12", "12", "12"] }
+      { n: "Rope Triceps", l: "none", s: ["12", "12", "12", "12"] },
+      { n: "Lying Hamstring Curl Machine", l: "none", s: ["12", "12", "12"] },
+      { n: "Decline Situps", l: "none", s: ["10-15", "10-15", "10-15"] }
     ],
     4: [
       { n: "Warmup: GHR, HR Pushups, Band Pull Aparts", l: "none", s: ["3x20"] },
       { n: "Long Pause Bench Press", l: "bench", s: [`4@${Math.round(cfg.bench * 100)}%`, `4@${Math.round(cfg.bench * 100)}%`, `4@${Math.round(cfg.bench * 100)}%`, `1MR@${Math.round(cfg.bench * 100)}%`] },
-      { n: "Heavy Lat Pulldowns & Chest Press", l: "none", s: ["12", "12", "15", "14"] }
+      { n: "Heavy Lat Pulldowns", l: "none", s: ["8-15", "8-15", "8-15", "8-15"] },
+      { n: "Hammer Strength Chest Press", l: "none", s: ["10", "8", "6", "6+"] },
+      { n: "Heavy Preacher Curls", l: "none", s: ["12", "12", "12", "12"] }
     ]
   };
 
