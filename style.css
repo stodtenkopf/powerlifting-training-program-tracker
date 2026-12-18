@@ -233,3 +233,7 @@ select {
 .info-rules li { 
   margin-bottom: 8px; 
 }
+
+.block-box { border: 1px solid var(--accent-color); border-radius: 10px; padding: 8px 10px; margin: 16px 0; }
+.block-header { cursor: pointer; font-weight: 600; color: var(--text-muted); padding: 4px 0; }
+.block-box > .card { margin-bottom: 10px; }

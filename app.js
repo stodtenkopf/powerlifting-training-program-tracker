@@ -429,13 +429,22 @@ function renderWorkout() {
 
   // 2. Main & Accessory Exercises
   let prevBlock = null;
+  let target = container;
   mainEx.forEach((ex, exIdx) => {
     if (ex.b && ex.b !== prevBlock) {
-      const hdr = document.createElement('div');
-      hdr.className = 'block-header';
-      hdr.style.cssText = 'font-weight:600; margin:16px 0 4px; color:var(--text-muted);';
-      hdr.textContent = `Block ${ex.b}`;
-      container.appendChild(hdr);
+      const bk = `w${week}_d${day}_block_${ex.b}_open`;
+      const box = document.createElement('details');
+      box.className = 'block-box';
+      box.open = localStorage.getItem(bk) !== 'false';
+      box.addEventListener('toggle', () => saveData(bk, box.open));
+      const sum = document.createElement('summary');
+      sum.className = 'block-header';
+      sum.textContent = `Block ${ex.b}`;
+      box.appendChild(sum);
+      container.appendChild(box);
+      target = box;
+    } else if (!ex.b) {
+      target = container;
     }
     prevBlock = ex.b || null;
     const tm = getTM(ex.l);
@@ -475,7 +484,7 @@ function renderWorkout() {
         <tbody>${rows}</tbody>
       </table>
       <textarea class="notes-area" placeholder="Exercise notes..." onchange="saveData('${noteKey}', this.value)">${savedNote}</textarea>`;
-    container.appendChild(card);
+    target.appendChild(card);
   });
 }
 
