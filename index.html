@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Powerlifting 8-Week Program</title>
+  <style>
+    :root {
+      --bg-color: #121214;
+      --card-bg: #1e1e24;
+      --accent-color: #ff5722;
+      --text-color: #e0e0e0;
+      --text-muted: #a0a0a0;
+      --border-color: #33333e;
+      --success-color: #4caf50;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding: 12px;
+      padding-bottom: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .pr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pr-input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pr-input-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .pr-input-group input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #2a2a34;
+      color: #fff;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    select, button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    select {
+      appearance: none;
+      text-align-last: center;
+    }
+
+    .exercise-card {
+      border-left: 4px solid var(--accent-color);
+    }
+
+    .exercise-title {
+      font-size: 18px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .exercise-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sets-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #272732;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .set-info {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .set-checkbox {
+      width: 28px;
+      height: 28px;
+      accent-color: var(--success-color);
+    }
+
+    .mr-input {
+      width: 70px;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #121214;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .notes-area {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #121214;
+      color: #fff;
+      font-size: 14px;
+      resize: vertical;
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Powerlifting Program</h2>
+  </header>
+
+  <!-- 1RM & Setup -->
+  <div class="card">
+    <h3>1RM Credentials & Settings</h3>
+    <div class="pr-grid">
+      <div class="pr-input-group">
+        <label>Squat 1RM</label>
+        <input type="number" id="squatPR" value="195" onchange="updateWeights()">
+      </div>
+      <div class="pr-input-group">
+        <label>Bench 1RM</label>
+        <input type="number" id="benchPR" value="105" onchange="updateWeights()">
+      </div>
+      <div class="pr-input-group">
+        <label>Deadlift 1RM</label>
+        <input type="number" id="deadliftPR" value="225" onchange="updateWeights()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="controls">
+    <select id="weekSelect" onchange="renderWorkout()">
+      <option value="1">Week 1</option>
+      <option value="2">Week 2</option>
+      <option value="3">Week 3</option>
+      <option value="4">Week 4</option>
+      <option value="5">Week 5</option>
+      <option value="6">Week 6</option>
+      <option value="7">Week 7 (Peak)</option>
+      <option value="8">Week 8 (Taper)</option>
+    </select>
+
+    <select id="daySelect" onchange="renderWorkout()">
+      <option value="1">Day 1</option>
+      <option value="2">Day 2</option>
+      <option value="3">Day 3</option>
+      <option value="4">Day 4</option>
+    </select>
+  </div>
+
+  <!-- Workout Container -->
+  <div id="workoutContainer"></div>
+
+  <script>
+    const programData = {
+      1: {
+        1: [
+          { name: "Squats", lift: "squat", sets: [{ reps: "3x6", pct: 0.75 }, { reps: "1MR set", pct: 0.75, isMR: true }] },
+          { name: "Bench Press", lift: "bench", sets: [{ reps: "4x5", pct: 0.65 }] },
+          { name: "RDL", lift: "none", sets: [{ reps: "1x8" }, { reps: "3x6" }] },
+          { name: "Leg Extension", lift: "none", sets: [{ reps: "75 reps total" }] }
+        ],
+        2: [
+          { name: "Bench Press", lift: "bench", sets: [{ reps: "4-8 reps", pct: 0.80 }, { reps: "4-8 reps", pct: 0.80 }, { reps: "4-8 reps", pct: 0.80 }] },
+          { name: "Farmer Carry", lift: "none", sets: [{ reps: "4x50m" }] },
+          { name: "Barbell Pendlay Rows", lift: "none", sets: [{ reps: "10, 8, 8, 6" }] }
+        ],
+        3: [
+          { name: "High Bar Squats", lift: "squat", sets: [{ reps: "5x4", pct: 0.70 }] },
+          { name: "Deadlift", lift: "deadlift", sets: [{ reps: "1x8", pct: 0.65 }, { reps: "4x5", pct: 0.75 }] },
+          { name: "Rope Triceps", lift: "none", sets: [{ reps: "4x12" }] }
+        ],
+        4: [
+          { name: "Long Pause Bench Press", lift: "bench", sets: [{ reps: "4 reps", pct: 0.70 }, { reps: "4 reps", pct: 0.70 }, { reps: "MR set", pct: 0.70, isMR: true }] },
+          { name: "Heavy Lat Pull Downs", lift: "none", sets: [{ reps: "4x8-15" }] }
+        ]
+      }
+    };
+
+    function roundWeight(weight) {
+      return Math.round(weight / 2.5) * 2.5;
+    }
+
+    function getTM(lift) {
+      const squatPR = parseFloat(document.getElementById('squatPR').value) || 0;
+      const benchPR = parseFloat(document.getElementById('benchPR').value) || 0;
+      const deadliftPR = parseFloat(document.getElementById('deadliftPR').value) || 0;
+
+      if (lift === 'squat') return squatPR * 0.90;
+      if (lift === 'bench') return benchPR * 0.95;
+      if (lift === 'deadlift') return deadliftPR * 0.90;
+      return 0;
+    }
+
+    function renderWorkout() {
+      const week = document.getElementById('weekSelect').value;
+      const day = document.getElementById('daySelect').value;
+      const container = document.getElementById('workoutContainer');
+      container.innerHTML = '';
+
+      const exercises = programData[1][day] || [];
+
+      exercises.forEach((ex, exIdx) => {
+        const tm = getTM(ex.lift);
+        const card = document.createElement('div');
+        card.className = 'card exercise-card';
+
+        let setsHTML = '';
+        ex.sets.forEach((set, setIdx) => {
+          let weightText = '';
+          if (ex.lift !== 'none' && set.pct) {
+            const calculated = roundWeight(tm * set.pct);
+            weightText = ` — <strong>${calculated} lbs</strong> (${set.pct * 100}%)`;
+          }
+
+          const storageKey = `w${week}_d${day}_e${exIdx}_s${setIdx}`;
+          const isChecked = localStorage.getItem(storageKey + '_check') === 'true';
+          const mrVal = localStorage.getItem(storageKey + '_mr') || '';
+
+          setsHTML += `
+            <div class="set-row">
+              <div class="set-info">${set.reps}${weightText}</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${set.isMR ? `<input type="number" placeholder="Reps" class="mr-input" value="${mrVal}" onchange="saveData('${storageKey}_mr', this.value)">` : ''}
+                <input type="checkbox" class="set-checkbox" ${isChecked ? 'checked' : ''} onchange="saveData('${storageKey}_check', this.checked)">
+              </div>
+            </div>
+          `;
+        });
+
+        const noteKey = `w${week}_d${day}_e${exIdx}_note`;
+        const savedNote = localStorage.getItem(noteKey) || '';
+
+        card.innerHTML = `
+          <div class="exercise-title">
+            <span>${ex.name}</span>
+          </div>
+          <div class="sets-grid">${setsHTML}</div>
+          <textarea class="notes-area" placeholder="Exercise notes, RPE, or logs..." onchange="saveData('${noteKey}', this.value)">${savedNote}</textarea>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveData(key, value) {
+      localStorage.setItem(key, value);
+    }
+
+    function updateWeights() {
+      saveData('squatPR', document.getElementById('squatPR').value);
+      saveData('benchPR', document.getElementById('benchPR').value);
+      saveData('deadliftPR', document.getElementById('deadliftPR').value);
+      renderWorkout();
+    }
+
+    function loadSavedPRs() {
+      if (localStorage.getItem('squatPR')) document.getElementById('squatPR').value = localStorage.getItem('squatPR');
+      if (localStorage.getItem('benchPR')) document.getElementById('benchPR').value = localStorage.getItem('benchPR');
+      if (localStorage.getItem('deadliftPR')) document.getElementById('deadliftPR').value = localStorage.getItem('deadliftPR');
+    }
+
+    loadSavedPRs();
+    renderWorkout();
+  </script>
+</body>
+</html>
