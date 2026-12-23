@@ -456,11 +456,11 @@ function renderWorkout() {
     ex.s.forEach((setStr, sIdx) => {
       let pctMatches = setStr.match(/@(\d+)%/);
       let pct = pctMatches ? parseFloat(pctMatches[1]) / 100 : null;
-      let tgt = (ex.l !== 'none' && pct) ? `${roundWeight(tm * pct)} lbs` : '—';
+      let tgt = (ex.l !== 'none' && pct) ? `${pctMatches[1]}% @ ${roundWeight(tm * pct)}lbs` : '—';
 
       const k = `w${week}_d${day}_e${exIdx}_s${sIdx}`;
       const wVal = localStorage.getItem(k + '_wt') || ((ex.l !== 'none' && pct) ? roundWeight(tm * pct) : '');
-      const rVal = localStorage.getItem(k + '_reps') || setStr;
+      const rVal = localStorage.getItem(k + '_reps') || setStr.split('@')[0];
       const rpeVal = localStorage.getItem(k + '_rpe') || '';
       const chk = localStorage.getItem(k + '_check') === 'true' ? 'checked' : '';
 
